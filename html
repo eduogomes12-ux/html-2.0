@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>grid exemplo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <header>Header</header>
+    <nav>Menu</nav>
+    <main>Main</main>
+    <aside class="ad1">Ad1</aside>
+    <aside class="ad2">Ad2</aside>
+    <footer>Footer</footer>
+  </div>
+
+</body>
+</html>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f44336; /* fundo vermelho */
+  
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-rows: 80px 200px 200px 80px;
+  gap: 10px;
+  background: #eee;
+  padding: 10px;
+  width: 90%;
+}
+
+/* Estilo geral dos blocos */
+.container > * {
+  background: #3f51b5;
+  color: white;
+  
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  border: 5px solid red;
+}
+
+/* Posicionamento com Grid */
+header {
+  grid-column: 1 / 4;
+}
+
+nav {
+  grid-row: 2 / 3;
+  grid-column: 1 / 2;
+}
+
+.ad2 {
+  grid-row: 3 / 4;
+  grid-column: 1 / 2;
+}
+
+main {
+  grid-row: 2 / 4;
+  grid-column: 2 / 3;
+}
+
+.ad1 {
+  grid-row: 2 / 4;
+  grid-column: 3 / 4;
+}
+
+footer {
+  grid-column: 1 / 4;
+}
